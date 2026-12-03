@@ -39,14 +39,10 @@ final class SetConsentCommandTests: XCTestCase {
             "consent_settings": "granted"
         ]
 
-        XCTAssertThrowsError(try command.execute(payload: payload)) { error in
-            guard let extractionError = error as? ExtractionError,
-                  case .typeMismatch(let key, _) = extractionError else {
-                XCTFail("Expected typeMismatch error but got \(error)")
-                return
-            }
-            XCTAssertEqual(key, "consent_settings")
-        }
+        XCTAssertThrowsExtractionError(
+            try command.execute(payload: payload),
+            .typeMismatch(key: "consent_settings", expectedType: "\([String: DataItem].self)")
+        )
         XCTAssertEqual(mockFirebase.setConsentCount, 0)
     }
 
