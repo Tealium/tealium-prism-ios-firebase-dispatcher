@@ -447,6 +447,7 @@ final class InitiateConversionMeasurementCommandTests: XCTestCase {
             InvalidHashedValue(description: "hex one digit too long", value: digestHex + "0"),
             InvalidHashedValue(description: "64 characters with a non-hex digit", value: "g" + digestHex.dropFirst()),
             InvalidHashedValue(description: "64 characters with a sign", value: "+f" + digestHex.dropFirst(2)),
+            InvalidHashedValue(description: "64 characters with a sign in a later pair", value: digestHex.dropLast(2) + "-0"),
             InvalidHashedValue(description: "hex with 0x prefix", value: "0x" + digestHex),
             InvalidHashedValue(description: "Base64 without padding", value: String(digestBase64.dropLast())),
             InvalidHashedValue(description: "Base64 of the hex string", value: Data(digestHex.utf8).base64EncodedString()),
