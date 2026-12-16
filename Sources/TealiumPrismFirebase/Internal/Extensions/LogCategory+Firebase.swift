@@ -9,6 +9,7 @@
 import TealiumPrismCore
 
 /// Extension for TealiumPrismCore LogCategory to add Firebase category.
+/// Matches the module id, as on Android.
 extension LogCategory {
-    static let firebase = "Firebase"
+    static let firebaseDispatcher = FirebaseConstants.moduleType
 }
