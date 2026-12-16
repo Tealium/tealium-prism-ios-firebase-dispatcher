@@ -5,11 +5,6 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-### Changed
-- The log category is now `FirebaseDispatcher` (the module id) instead of `Firebase`, matching Android. Log filters on the old category need updating.
-
 ## [0.3.0]
 
 ### Changed
@@ -23,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `initiateconversionmeasurement` checks that `hashed_email_address` and `hashed_phone_number` are a 32-byte SHA-256 digest, as Firebase requires, and also accepts the digest as 64 hexadecimal characters, the format most tools print. Before, any valid Base64 was forwarded, so a hex digest or a plain phone number reached Firebase with the wrong length and Firebase ignored it. A value that isn't a SHA-256 digest now fails with `invalidValue` instead of `invalidParameterType`.
 - Requires Firebase iOS SDK 13, Xcode 26.2+ and macOS 11+.
 - `initiateconversionmeasurement` needs `-ObjC` in the app target's **Other Linker Flags**. Without it the linker drops the `GoogleAdsOnDeviceConversion` framework that Firebase looks up at runtime, and every call fails inside Firebase while the dispatcher reports it as executed. See the [InitiateConversionMeasurement](docs/guides/InitiateConversionMeasurement.md) guide.
+- The log category is now `FirebaseDispatcher` (the module id) instead of `Firebase`, matching Android. Log filters on the old category need updating.
 
 ### Removed
 - CocoaPods distribution. CocoaPods trunk becomes read-only on 2 December 2026 and Firebase 13 is distributed through Swift Package Manager only.
