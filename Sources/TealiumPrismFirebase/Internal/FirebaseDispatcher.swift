@@ -51,7 +51,7 @@ class FirebaseDispatcher: CommandDispatcher, BasicModule {
                 SetConsentCommand(firebaseInstance: firebaseInstance),
                 InitiateConversionMeasurementCommand(firebaseInstance: firebaseInstance),
             ],
-            logCategory: LogCategory.firebase,
+            logCategory: LogCategory.firebaseDispatcher,
             queue: queue,
             logger: logger
         )
